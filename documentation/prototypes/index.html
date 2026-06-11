@@ -1,0 +1,284 @@
+<!-- Code is gegenereerd met behulp van Figma Make waarin ik een prototype heb gemaakt van een mobiele app genaamd "GOAT". 
+Het prototype bestaat uit meerdere schermen die gebruikers doorlopen om hun identiteit als "GOAT" (Greatest Of All Time) te ontdekken en te bevestigen. 
+Elk scherm heeft specifieke functies en interacties, zoals het invoeren van de naam, het delen van prestaties, het kiezen van een vibe, 
+en het tonen van dagelijkse waarheden. 
+De code bevat HTML voor de structuur, CSS voor de styling (verwijst naar een extern stylesheet), 
+en JavaScript voor de interactiviteit en het beheren van gebruikersgegevens.-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOAT — You were always the GOAT.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- Screen 1: Splash -->
+  <div class="screen active" id="screen-1">
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; text-align:center;">
+      <div class="display">GOAT</div>
+      <div class="tagline">You were always the GOAT.</div>
+      <div class="tagline-sub">You just forgot.</div>
+    </div>
+    <div class="bottom">
+      <button class="btn-primary" onclick="goTo(2)">Remember who you are &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Name -->
+  <div class="screen" id="screen-2">
+    <div class="dots">
+      <div class="dot inactive"></div>
+      <div class="dot active"></div>
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+    </div>
+    <div class="headline">What do they call you?</div>
+    <div class="subtext">Not your username. Your name.</div>
+    <input type="text" id="user-name" placeholder="Your name" oninput="updateName()" />
+    <div class="bottom" style="margin-top: auto; padding-top: 40px;">
+      <button class="btn-primary disabled" id="btn-name" onclick="goTo(3)">Continue &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Conquered -->
+  <div class="screen" id="screen-3">
+    <div class="dots">
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+      <div class="dot active"></div>
+      <div class="dot inactive"></div>
+    </div>
+    <div class="headline">What have you already conquered in your life?</div>
+    <div class="subtext">Don't be humble. This is yours.</div>
+    <textarea id="conquered" placeholder="I survived, I built, I proved them wrong..." oninput="updateConquered()"></textarea>
+    <div class="bottom" style="margin-top: auto; padding-top: 28px;">
+      <button class="btn-primary disabled" id="btn-conquered" onclick="goTo(4)">Continue &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Untouchable -->
+  <div class="screen" id="screen-4">
+    <div class="dots">
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+      <div class="dot inactive"></div>
+      <div class="dot active"></div>
+    </div>
+    <div class="headline">What makes you untouchable?</div>
+    <div class="subtext">The thing about you that never breaks.</div>
+    <textarea id="untouchable" placeholder="My discipline, my heart, my refusal to quit..." oninput="updateUntouchable()"></textarea>
+    <div class="bottom" style="margin-top: auto; padding-top: 28px;">
+      <button class="btn-primary disabled" id="btn-untouchable" onclick="goTo(5)">I'm ready &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 5: Vibe -->
+  <div class="screen" id="screen-5">
+    <div class="eyebrow">Your energy</div>
+    <div class="headline">Who are you, really?</div>
+    <div class="subtext">Pick the energy that runs through you.</div>
+    <div class="vibe-list">
+      <div class="vibe-card" onclick="selectVibe(this, 'The Legend')">
+        <div class="vibe-icon">👑</div>
+        <div>
+          <div class="vibe-name">The Legend</div>
+          <div class="vibe-desc">You've earned your place. History already knows your name.</div>
+        </div>
+        <div class="vibe-check">✓</div>
+      </div>
+      <div class="vibe-card" onclick="selectVibe(this, 'The Visionary')">
+        <div class="vibe-icon">⚡</div>
+        <div>
+          <div class="vibe-name">The Visionary</div>
+          <div class="vibe-desc">You see what others can't. You build what doesn't exist yet.</div>
+        </div>
+        <div class="vibe-check">✓</div>
+      </div>
+      <div class="vibe-card" onclick="selectVibe(this, 'The Hustler')">
+        <div class="vibe-icon">🔥</div>
+        <div>
+          <div class="vibe-name">The Hustler</div>
+          <div class="vibe-desc">No shortcuts. No excuses. Just relentless, unreasonable work.</div>
+        </div>
+        <div class="vibe-check">✓</div>
+      </div>
+      <div class="vibe-card" onclick="selectVibe(this, 'The King / Queen')">
+        <div class="vibe-icon">✦</div>
+        <div>
+          <div class="vibe-name">The King / Queen</div>
+          <div class="vibe-desc">You move differently. Your standard is untouchable.</div>
+        </div>
+        <div class="vibe-check">✓</div>
+      </div>
+    </div>
+    <div class="bottom">
+      <button class="btn-primary disabled" id="btn-vibe" onclick="goTo(6)">This is me &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 6: Home -->
+  <div class="screen" id="screen-6">
+    <div class="home-header">
+      <div>
+        <div class="greeting">Good morning,</div>
+        <div class="greeting-name" id="home-name">You</div>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" onclick="setMode('morning', this)">☀️</button>
+        <button class="mode-btn" onclick="setMode('evening', this)">🌙</button>
+      </div>
+    </div>
+    <div class="vibe-pill" id="home-vibe">The Visionary</div>
+    <div class="truth-card">
+      <div class="truth-quote" id="daily-truth">"Build it. Because if not you, then who?"</div>
+      <div class="truth-label">Your daily truth</div>
+    </div>
+    <div class="bottom">
+      <button class="btn-primary" onclick="goTo(7)">⚡ &nbsp;Hit the Reset</button>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goTo(8)">📖 &nbsp;My Story</button>
+        <button class="btn-secondary" onclick="goTo(5)">↺ &nbsp;Change Vibe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 7: Reset -->
+  <div class="screen" id="screen-7">
+    <div class="reset-center">
+      <div class="reset-icon">⚡</div>
+      <div class="reset-message" id="reset-msg">"You didn't come this far to come this far."</div>
+      <div class="reset-sub" id="reset-sub">You built something real. That doesn't disappear because of a screen.</div>
+    </div>
+    <div class="bottom">
+      <button class="btn-primary" onclick="goTo(6)">I remember &nbsp;›</button>
+    </div>
+  </div>
+
+  <!-- Screen 8: My Story -->
+  <div class="screen" id="screen-8">
+    <div class="eyebrow">Your story</div>
+    <div class="headline" style="margin-bottom:28px;">What makes you untouchable.</div>
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:18px;">
+        <div style="font-size:11px; color:#b0933f; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Already conquered</div>
+        <div style="font-size:15px; color:rgba(255,255,255,0.8); line-height:1.6;" id="story-conquered">—</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:18px;">
+        <div style="font-size:11px; color:#b0933f; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">What never breaks</div>
+        <div style="font-size:15px; color:rgba(255,255,255,0.8); line-height:1.6;" id="story-untouchable">—</div>
+      </div>
+    </div>
+    <div class="bottom" style="padding-top:24px;">
+      <button class="btn-primary" onclick="goTo(6)">← Back</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let userData = { name: '', conquered: '', untouchable: '', vibe: '' };
+
+  const morningTruths = {
+    'The Legend': '"Legends don\'t explain themselves. They show up."',
+    'The Visionary': '"Build it. Because if not you, then who?"',
+    'The Hustler': '"The grind is the reward. You already know this."',
+    'The King / Queen': '"Your standard is the ceiling for everyone else."'
+  };
+
+  const eveningTruths = {
+    'The Legend': '"You moved today. That\'s all history asks."',
+    'The Visionary': '"Rest is part of the vision. Recharge."',
+    'The Hustler': '"You showed up again. That\'s the whole game."',
+    'The King / Queen': '"A king/queen rests with purpose. Sleep well."'
+  };
+
+  function goTo(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + n).classList.add('active');
+    if (n === 6) updateHomeScreen();
+    if (n === 8) updateStoryScreen();
+  }
+
+  function updateName() {
+    const val = document.getElementById('user-name').value.trim();
+    userData.name = val;
+    const btn = document.getElementById('btn-name');
+    btn.classList.toggle('disabled', val.length === 0);
+    if (val.length === 0) btn.onclick = null;
+    else btn.onclick = () => goTo(3);
+  }
+
+  function updateConquered() {
+    const val = document.getElementById('conquered').value.trim();
+    userData.conquered = val;
+    const btn = document.getElementById('btn-conquered');
+    btn.classList.toggle('disabled', val.length === 0);
+    if (val.length === 0) btn.onclick = null;
+    else btn.onclick = () => goTo(4);
+  }
+
+  function updateUntouchable() {
+    const val = document.getElementById('untouchable').value.trim();
+    userData.untouchable = val;
+    const btn = document.getElementById('btn-untouchable');
+    btn.classList.toggle('disabled', val.length === 0);
+    if (val.length === 0) btn.onclick = null;
+    else btn.onclick = () => goTo(5);
+  }
+
+  function selectVibe(card, vibe) {
+    document.querySelectorAll('.vibe-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    userData.vibe = vibe;
+    const btn = document.getElementById('btn-vibe');
+    btn.classList.remove('disabled');
+    btn.onclick = () => goTo(6);
+  }
+
+  function updateHomeScreen() {
+    const name = userData.name || 'You';
+    const vibe = userData.vibe || 'The Visionary';
+    document.getElementById('home-name').textContent = name;
+    document.getElementById('home-vibe').textContent = vibe;
+    document.getElementById('daily-truth').textContent = morningTruths[vibe] || morningTruths['The Visionary'];
+
+    const resetMsg = document.getElementById('reset-msg');
+    const resetSub = document.getElementById('reset-sub');
+    if (userData.conquered) {
+      resetSub.textContent = 'You already proved it: "' + userData.conquered.substring(0, 60) + (userData.conquered.length > 60 ? '...' : '') + '"';
+    }
+  }
+
+  function updateStoryScreen() {
+    document.getElementById('story-conquered').textContent = userData.conquered || '—';
+    document.getElementById('story-untouchable').textContent = userData.untouchable || '—';
+  }
+
+  function setMode(mode, btn) {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const vibe = userData.vibe || 'The Visionary';
+    const greeting = document.querySelector('.greeting');
+    if (mode === 'morning') {
+      greeting.textContent = 'Good morning,';
+      document.getElementById('daily-truth').textContent = morningTruths[vibe] || morningTruths['The Visionary'];
+    } else {
+      greeting.textContent = 'Good evening,';
+      document.getElementById('daily-truth').textContent = eveningTruths[vibe] || eveningTruths['The Visionary'];
+    }
+  }
+</script>
+</body>
+</html>
