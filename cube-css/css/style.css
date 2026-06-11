@@ -1,0 +1,187 @@
+:root {
+  --color-white: #bebcbc;
+  --color-dark: #000000;
+  --color-base: #113DBF;
+  --color-base-muted: rgba(17,61,191,0.2);
+  --color-base-dark: #111C59;
+  --color-base-darkest: #0D0D0D;
+  --color-accent: #b0933f; 
+  --color-neutral: #6380A6;
+
+  --main-font: Arial, Helvetica, sans-serif;
+  --heading-font: Arial, Helvetica, sans-serif;
+
+  --fs-base: 1rem;
+  --fs-heading: 1.55rem;
+  --fs-paragraph: 0.75rem;
+
+  --fw-base: 400;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  --padding-s: 1rem;
+  --padding-m: 1.5rem;
+  --padding-l: 2rem;
+  --padding-xl: 3rem;
+}
+
+/* CSS: Set the stage*/ 
+body {
+    font-family: var(--main-font);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-base);
+    color: var(--color-white);
+    background: var(--color-dark);
+
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+
+/* Composition */
+
+.flow > * + * {
+  margin-top: 1em;
+}
+
+/* Or with grid */
+.grid-flow {
+  display: grid;
+  gap: 2em;
+}
+
+/*Utility */
+/* padding */
+
+.padding-s {
+    padding: var(--padding-s);
+}
+
+.padding-m {
+    padding: var(--padding-m);
+}
+
+.padding-l {
+    padding: var(--padding-l);
+}
+
+.padding-xl {
+    padding: var(--padding-xl);
+}
+
+/* text color */
+.text-dark {
+    color: var(--color-dark);
+}       
+
+.text-base-darkest {
+    color: var(--color-base-darkest);
+}
+
+.text-white {
+    color: var(--color-white);
+}
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+/* text align */
+.text-align-left {
+    text-align: left;
+}
+
+.text-align-center {
+    text-align: center;
+}
+
+/* background */
+.bg-white {
+    background: var(--color-white);
+}
+
+.bg-base-darkest {
+    background: var(--color-base-darkest);
+}
+
+.bg-base-muted {
+    background: var(--color-base-muted);
+}
+
+.fw-bold {
+    font-weight: var(--fw-bold);
+}
+
+/* border radius */
+.border-radius-full {
+    border-radius: 25px;
+}
+
+.border-radius-top {
+  border-radius: 25px 25px 0 0;
+}
+
+.shadow {
+  -webkit-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.45);
+  -moz-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.45);
+  box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.45);
+}
+
+/* Flexies */
+.flex-1 {
+  flex: 1;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+.flex-3 {
+  flex: 3;
+}
+
+/* BLOCK */
+
+.card {
+  max-width: 30rem;
+  overflow-y: hidden; /* so we have a rounded image as well! */
+  box-shadow: 0px 25px 60px rgba(17, 61, 191, 0.5);
+}
+
+.card-row {
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.button {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: var(--fw-bold);
+  transition: all 0.3s ease;
+  display: block;
+  width: 100%;
+}
+
+/*Exception example*/
+
+.button[data-button-type="button-primary"] {
+  background: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.button[data-button-type="button-secondary"] {
+  border: none;
+}
+
+.button:focus,
+.button:hover {
+  color: var(--color-white);
+  border-color: var(--color-accent);}
